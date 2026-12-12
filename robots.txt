@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Sustituye por la URL final de tu sitio (GitHub Pages: https://TU-USUARIO.github.io/TU-REPO/sitemap.xml)
-Sitemap: https://tabafrrz-claesman.github.io/TU-REPO/sitemap.xml
+Sitemap: https://tabafrrz-claesman.github.io/PinePolitic//sitemap.xml
