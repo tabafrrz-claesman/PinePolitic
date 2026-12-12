@@ -1,0 +1,472 @@
+<title>Pine Politic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Enciclopedia de Pensamiento Político: ideologías, corrientes y sus vínculos genealógicos, con fichas, grafo y cubo político 3D.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Pine Politic">
+<meta property="og:title" content="Pine Politic"><meta property="og:description" content="Enciclopedia de Pensamiento Político: ideologías, corrientes y sus vínculos genealógicos, con fichas, grafo y cubo político 3D.">
+<link rel="canonical" id="canon" href="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: barra verde pino + una sola "página" visible según el hash. Tema claro único (papel beige), pedido por el usuario. */
+:root{color-scheme:dark;--bg:#0F2922;--card:#183D33;--raise:#1D473C;--line:rgba(243,237,224,.15);--ink:#F3EDE0;--mute:#C4BBAE;
+--pine:#F3EDE0;--pine2:#EAE0CC;--on:#0F2922;--tint:#1D473C;--acc:#F3EDE0;
+--sans:'Plus Jakarta Sans',Inter,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}h1,h2{line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:800}h2{font-size:1.25rem;margin-bottom:16px}h3{font-size:1rem;margin-bottom:12px;display:flex;gap:8px;align-items:center}
+a{color:inherit;text-decoration:none}svg{width:17px;height:17px;flex:none}
+.in{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0B201A;z-index:10}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:#0B201A;color:var(--ink);border-bottom:1px solid var(--line)}
+.top .in{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between;padding-block:12px}
+.brand b{font-size:1.15rem;display:block;line-height:1.2}.brand small{font-size:.72rem;opacity:.85}
+.top nav{display:flex;gap:4px}.top nav a{padding:6px 11px;border-radius:6px;font-size:.85rem;font-weight:600}
+.top nav a[aria-current=page]{background:var(--ink);color:var(--on)}
+main{padding-block:32px 64px}
+section.block{margin-top:40px}
+.mute{color:var(--mute)}.mono{font-family:var(--mono);font-size:.74rem}
+.eyebrow{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--pine2);margin-bottom:6px}
+input,select,button{font:inherit;color:inherit}
+input,select{border:1px solid var(--line);background:var(--raise);border-radius:8px;padding:9px 12px;max-width:100%}
+button,.btn{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 13px;display:inline-flex;gap:7px;align-items:center}
+button:hover,.btn:hover,.card.link:hover{border-color:var(--pine)}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--pine);border-color:var(--pine);color:var(--on)}
+input::placeholder{color:var(--mute)}
+:focus-visible{outline:3px solid #E0B866;outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;min-width:0}
+.hero{text-align:center;padding-block:24px 8px}.hero p{margin:12px auto 24px;max-width:55ch}
+#q{width:min(620px,100%);font-size:1.1rem;padding:15px 20px;border:2px solid var(--pine);border-radius:12px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card.link{display:block;border-top:3px solid var(--pine)}.card.link p{font-size:.88rem}.card.link h3{margin-bottom:6px}
+.rows a{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}.rows a:hover{background:var(--tint)}.rows span:last-child{margin-left:auto;text-align:right}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.chip{font-size:.82rem;padding:5px 11px}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem;margin:20px 0}
+.crumbs a{text-decoration:underline;text-underline-offset:3px;color:var(--pine)}
+.lead{font-size:1.08rem;max-width:68ch;margin-top:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 20px;border-bottom:2px solid var(--pine);padding-bottom:12px}
+.panel{display:flex;flex-direction:column;gap:20px}
+.meter{margin-bottom:20px}.r{display:flex;justify-content:space-between;gap:8px;font-size:.84rem}.n{display:flex;gap:7px;align-items:center;font-weight:600}
+.meter .t{height:8px;background:var(--line);border-radius:9px;margin:6px 0 3px;overflow:hidden}.meter .t i{display:block;height:100%;background:var(--pine2)}
+.list li{padding:11px 0;border-top:1px solid var(--line)}
+.cases li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px}summary{cursor:pointer;padding:16px 22px;font-weight:700}
+details>.body{padding:0 22px 22px}
+.gen p{margin:8px 0 14px;font-size:.9rem}
+ .graph{position:relative;margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#17392F,#0C231D 80%)}
+.graph svg{display:block;width:100%;height:max(420px,68vh);touch-action:none;cursor:grab;user-select:none}.graph svg.drag{cursor:grabbing}
+.zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+.edge{fill:none;stroke:#EAE0CC;stroke-opacity:.38;stroke-linecap:round;transition:stroke-opacity .15s}.edge.sec{stroke-dasharray:3 8;stroke-opacity:.3;stroke-width:2}
+.gn{cursor:pointer;transition:opacity .15s}.gn circle{fill:var(--card);stroke-width:3}.gn .core{stroke:none}.gn text{font-size:17px;fill:var(--ink);font-weight:600;text-anchor:middle;paint-order:stroke;stroke:#0F2922;stroke-width:4px}.gn.ext{opacity:.55}
+.gn:focus{outline:none}.gn:focus-visible .ring{stroke:#E0B866;stroke-width:6}
+.hov .gn{opacity:.22}.hov .edge{stroke-opacity:.08}.hov .gn.lit{opacity:1}.hov .gn.lit .ring{stroke:#FFF8E8;stroke-width:5;filter:drop-shadow(0 0 8px #F3EDE0)}.hov .edge.lit{stroke:#FFF8E8;stroke-opacity:1}
+.far .gn.l1 text{font-size:68px;stroke-width:12px}.far .gn.l2 text{font-size:46px;stroke-width:10px}.far .edge.sec{stroke-opacity:.07}.far .edge{stroke-width:5px}.far .gn.l3 .ring,.far .gn.l4 .ring{stroke-width:7px}.far .gn.l3 text,.far .gn.l4 text{display:none}
+.far .gn:hover text,.far .hov .gn.lit text{display:block}
+.grp{fill:var(--ink);opacity:.45;font-size:96px;font-weight:800;text-anchor:middle;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
+.graph svg:focus-visible{outline:3px solid #E0B866;outline-offset:-3px}
+.refgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.refc{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.refc .cit{padding-left:2rem;text-indent:-2rem;font-size:.92rem}.refc .btn{margin-top:auto}
+.rtag{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:3px 10px;border-radius:99px;border:1px solid var(--ink)}
+.rtag.f{background:var(--ink);color:var(--on)}.rtag.e{color:var(--ink)}
+.xl{text-decoration:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:760px){.refgrid{grid-template-columns:minmax(0,1fr)}}
+.refs{margin-top:8px}.refs li{padding:14px 0;border-top:1px solid var(--line)}.refs p{padding-left:2rem;text-indent:-2rem;margin-top:4px}
+.refs li.ph p{color:var(--mute);border:1px dashed var(--line);border-radius:8px;padding:10px 12px 10px 2.8rem;text-indent:-2rem}
+.note{border:1px solid var(--line);background:var(--raise);border-radius:10px;padding:14px 18px;font-size:.88rem}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:.8rem;color:var(--mute)}
+.cube{position:relative;width:100%;max-width:720px;margin:14px auto 0;aspect-ratio:1;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#17473b,var(--bg) 78%)}
+.cube canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-3px}.cube canvas.drag{cursor:grabbing}.cube canvas.hit{cursor:pointer}
+.cube.mini{max-width:340px;aspect-ratio:1}
+.ctip{position:absolute;z-index:5;width:220px;background:var(--ink);color:var(--on);border-radius:8px;padding:9px 12px;font-size:.76rem;pointer-events:none;line-height:1.45}
+.cubebar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}.cubebar button{font-size:.82rem;padding:6px 12px}.cubebar.sm button{font-size:.74rem;padding:4px 9px}
+.mat{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:12px;font-size:.76rem;color:var(--mute)}.mat span{display:inline-flex;gap:6px;align-items:center}.mat i{width:10px;height:10px;border-radius:50%;display:inline-block}
+@media(max-width:760px){.two,.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.tag{display:none}.card{padding:18px}.cases li{grid-template-columns:minmax(0,1fr);gap:0}details>.body{padding-left:14px;padding-right:14px}}
+</style>
+
+<header class="top"><div class="in"><a class="brand" href="./" data-t="inicio"><b>Pine Politic</b><small>Enciclopedia de Pensamiento Político</small></a>
+<nav aria-label="Principal"><a href="./" data-t="inicio">Portada</a><a href="?vista=grafo" data-t="arbol">Grafo</a><a href="?vista=cubo" data-t="brujula">Cubo 3D</a></nav></div></header>
+<main id="app" class="in" tabindex="-1"></main>
+<noscript>
+<!--NS-->
+<section><h1>Pine Politic — Enciclopedia de Pensamiento Político</h1><p>98 ideologías. Se requiere JavaScript para el grafo y el cubo 3D.</p><ul>
+<li><a href="?id=GRSM">Agorismo</a> — Corriente libertaria que propone construir una sociedad sin Estado mediante la «contraeconomía», es decir, el intercambio al margen de las regulaciones estatale</li>
+<li><a href="?id=LLND">Allendismo (vía chilena al socialismo)</a> — Proyecto asociado a Salvador Allende y a la Unidad Popular (1970–1973) para construir el socialismo en Chile por la vía electoral e institucional, con nacionali</li>
+<li><a href="?id=NRCP">Anarcocapitalismo</a> — Propone abolir el Estado y proveer seguridad, justicia y demás servicios mediante contratos y mercados privados.</li>
+<li><a href="?id=NRCM">Anarcocomunismo</a> — Corriente del anarquismo social que propone abolir el Estado y organizar la sociedad en comunas federadas que distribuyan según la necesidad.</li>
+<li><a href="?id=NRCR">Anarcocristianismo (anarquismo cristiano)</a> — Corriente que interpreta el mensaje evangélico, sobre todo el Sermón de la Montaña, como una exigencia de no violencia y de rechazo de la coacción estatal.</li>
+<li><a href="?id=NRSN">Anarcosindicalismo</a> — Corriente del anarquismo que propone el sindicato como instrumento de lucha y como base de una sociedad autogestionada.</li>
+<li><a href="?id=NRQS">Anarquismo</a> — Familia de doctrinas que cuestiona el Estado y las jerarquías coercitivas y defiende la asociación voluntaria. Marshall y Kinna subrayan su diversidad interna.</li>
+<li><a href="?id=NRND">Anarquismo individualista</a> — Corriente que prioriza la soberanía del individuo frente al Estado y cualquier asociación no consentida. Reúne autores con fundamentos diferentes, como Stirner,</li>
+<li><a href="?id=NRSC">Anarquismo social</a> — Rama del anarquismo que une la abolición del Estado con la propiedad colectiva o común y la solidaridad organizada.</li>
+<li><a href="?id=BZSM">Baazismo</a> — Doctrina del Partido Baaz Árabe Socialista, fundado en Damasco en 1947 por Michel Aflaq y Salah al-Din al-Bitar, con el lema «unidad, libertad, socialismo»: nac</li>
+<li><a href="?id=CPTS">Capitalismo esotérico (espiritualidad de la prosperidad)</a> — Etiqueta editorial para la literatura de «pensamiento positivo» y «ley de atracción», que vincula espiritualidad e individualismo de mercado. No es una categorí</li>
+<li><a href="?id=CPRS">Capitalismo rosa</a> — Etiqueta mayormente crítica y descriptiva para la integración de la visibilidad y el consumo LGBT en el mercado: publicidad, turismo, «mercado gay» y políticas </li>
+<li><a href="?id=CHVS">Chavismo</a> — Movimiento y proyecto político asociado a Hugo Chávez (presidente de Venezuela de 1999 a 2013): «revolución bolivariana», «socialismo del siglo XXI», democracia</li>
+<li><a href="?id=CCNS">Comunismo de consejos</a> — Corriente del marxismo que sostiene que la emancipación de los trabajadores debe realizarse mediante consejos obreros autónomos, y rechaza la dirección de un pa</li>
+<li><a href="?id=CNSR">Conservadurismo</a> — Familia de doctrinas que valora la continuidad, el orden y las instituciones heredadas frente al cambio abrupto. Su contenido varía según el contexto histórico </li>
+<li><a href="?id=CNLB">Conservadurismo liberal</a> — Combina el aprecio conservador por las instituciones, el orden y la prudencia con el constitucionalismo, la economía de mercado y las libertades civiles.</li>
+<li><a href="?id=NCCN">Conservadurismo nacionalista</a> — Corriente contemporánea que combina conservadurismo y defensa del Estado-nación independiente, con énfasis en la tradición, la religión y la familia, la limitac</li>
+<li><a href="?id=CNSD">Conservadurismo tradicional</a> — Rama conservadora que valora las instituciones heredadas, la continuidad histórica y el cambio prudente frente a los proyectos de transformación abstracta.</li>
+<li><a href="?id=DCRC">Decrecimiento</a> — Corriente que sostiene que el crecimiento económico indefinido es incompatible con los límites ecológicos y propone una reducción planificada y equitativa de la</li>
+<li><a href="?id=DMCR">Democracia cristiana</a> — Tradición política inspirada en la doctrina social cristiana, sobre todo católica, que defiende la dignidad de la persona, la subsidiariedad y el bien común y s</li>
+<li><a href="?id=DMRD">Democracia radical</a> — Corriente teórica que propone profundizar y pluralizar la democracia, y entiende el conflicto como constitutivo de lo político. Es la expresión de varias propue</li>
+<li><a href="?id=DSTR">Distributismo</a> — Corriente de pensamiento social católico, vinculada a G. K. Chesterton y Hilaire Belloc, que propone la distribución amplia de la propiedad productiva entre las</li>
+<li><a href="?id=CCPT">Ecocapitalismo (ecologismo de mercado)</a> — Enfoque que propone resolver los problemas ambientales mediante mecanismos de mercado: precios ambientales (impuestos y comercio de emisiones), derechos de prop</li>
+<li><a href="?id=CLGS">Ecologismo político</a> — Sitúa los límites ecológicos en el centro de la política y suele unirlos a la democracia participativa, la justicia social y la paz.</li>
+<li><a href="?id=DPCL">Ecología profunda</a> — Corriente del ecologismo que sostiene el valor intrínseco de todas las formas de vida y propone cambios profundos en las sociedades humanas, frente a un ambient</li>
+<li><a href="?id=CMRX">Ecomarxismo</a> — Corriente que lee la obra de Marx en clave ecológica y analiza la crisis ambiental como resultado del capitalismo. Sus autores discrepan sobre si el pensamiento</li>
+<li><a href="?id=CSCL">Ecosocialismo</a> — Corriente que sostiene que la crisis ecológica está ligada a la lógica de acumulación del capital y propone una transformación socialista compatible con los lím</li>
+<li><a href="?id=SSTR">Esoterismo político (New Age)</a> — Conjunto de corrientes esotéricas y de «Nueva Era» (teosofía, antroposofía y derivados) con proyección política. Se usa aquí como etiqueta editorial para ordena</li>
+<li><a href="?id=STLN">Estalinismo</a> — Sistema de ideas y de gobierno de la Unión Soviética bajo Iósif Stalin (c. 1928–1953): socialismo en un solo país, industrialización y colectivización forzosas,</li>
+<li><a href="?id=RSNS">Euroasianismo</a> — Corriente geopolítica e identitaria que sostiene que Rusia y los espacios vecinos forman un mundo civilizatorio propio, distinto de Europa y de Asia. Tiene una </li>
+<li><a href="?id=RCMN">Eurocomunismo</a> — Orientación de varios partidos comunistas de Europa occidental en los años setenta, que defendieron el pluralismo, la democracia parlamentaria y su autonomía fr</li>
+<li><a href="?id=FLNG">Falangismo (nacionalsindicalismo)</a> — Doctrina del fascismo español, formulada como «nacionalsindicalismo» por Falange Española y las JONS. En 1937 quedó integrada en el partido único del régimen de</li>
+<li><a href="?id=FSCS">Fascismo clásico</a> — Movimiento y régimen surgidos en Italia tras la Primera Guerra Mundial que combinan nacionalismo, partido único, Estado totalitario y rechazo del liberalismo y </li>
+<li><a href="?id=FMNS">Feminismo</a> — Conjunto de tradiciones de pensamiento y movimientos que analizan y combaten la subordinación de las mujeres. Incluye corrientes liberales, socialistas, radical</li>
+<li><a href="?id=FMLB">Feminismo liberal</a> — Corriente del feminismo que busca la igualdad de las mujeres mediante reformas legales, el acceso a la educación, el voto y la igualdad de oportunidades en el m</li>
+<li><a href="?id=FMRD">Feminismo radical</a> — Corriente que entiende el patriarcado como un sistema estructural de dominación y busca transformar la familia, la sexualidad y las instituciones, no solo ampli</li>
+<li><a href="?id=FRNQ">Franquismo y nacionalcatolicismo</a> — Régimen y doctrina asociados a Francisco Franco (1939–1975): autoritarismo, nacionalismo español, catolicismo oficial, anticomunismo y partido único. Los histor</li>
+<li><a href="?id=GLLS">Gaullismo</a> — Corriente francesa asociada a Charles de Gaulle, que combina soberanía nacional, un ejecutivo presidencial fuerte y un ideal de grandeza para Francia.</li>
+<li><a href="?id=GLBR">Geolibertarismo</a> — Corriente que combina la propiedad de sí mismo con la idea de que el valor de la tierra y de los recursos naturales corresponde a toda la comunidad.</li>
+<li><a href="?id=GRMS">Gremialismo</a> — Doctrina y movimiento chileno asociado a Jaime Guzmán, centrado en la autonomía de los «cuerpos intermedios» (gremios y asociaciones) frente al Estado y a los p</li>
+<li><a href="?id=GVRS">Guevarismo</a> — Conjunto de ideas asociadas a Ernesto «Che» Guevara: estrategia guerrillera basada en el «foco», internacionalismo revolucionario, «hombre nuevo» y énfasis en l</li>
+<li><a href="?id=HYKS">Hayekismo</a> — Pensamiento político-económico de Friedrich A. Hayek: orden espontáneo, crítica del «constructivismo» y de la planificación central, el problema del conocimient</li>
+<li><a href="?id=HTLR">Hitlerismo esotérico</a> — Corriente marginal neonazi de la posguerra que mezcla ocultismo con veneración de Hitler, a quien presenta como figura espiritual. Goodrick-Clarke la distingue </li>
+<li><a href="?id=SLMS">Islamismo (islamismo político)</a> — Familia heterogénea de movimientos que buscan orientar la política y el derecho según principios islámicos reinterpretados en clave moderna. Incluye partidos qu</li>
+<li><a href="?id=NSLM">Islamismo negro (Nation of Islam)</a> — Tradición religiosa y política afroamericana asociada a la Nation of Islam, fundada en Detroit en 1930, que combina nacionalismo negro, autosuficiencia económic</li>
+<li><a href="?id=JCHN">Juche</a> — Ideología oficial de Corea del Norte, asociada a Kim Il-sung, que subraya la independencia política, la autosuficiencia económica y la autodefensa militar, y la</li>
+<li><a href="?id=KYNS">Keynesianismo político</a> — Orientación política basada en la teoría de Keynes, que justifica la intervención contracíclica del Estado (gasto público y política fiscal y monetaria) para so</li>
+<li><a href="?id=LBRL">Liberalismo</a> — Tradición política que sitúa la libertad individual y la limitación del poder en el centro del orden político. Agrupa corrientes que difieren, entre otras cosas</li>
+<li><a href="?id=LBCL">Liberalismo clásico</a> — Tradición que defiende los derechos individuales, el gobierno limitado y el libre intercambio, asociada a autores como Smith, Constant y Mill.</li>
+<li><a href="?id=LBGL">Liberalismo igualitario</a> — Tradición liberal asociada a John Rawls y Ronald Dworkin, que defiende las libertades básicas iguales junto con principios de justicia distributiva que limitan </li>
+<li><a href="?id=LBRT">Libertarismo</a> — Radicaliza la defensa de la propiedad de sí mismo, los mercados libres y la reducción o abolición del Estado. Aquí se trata su vertiente de derecha.</li>
+<li><a href="?id=LXMB">Luxemburguismo</a> — Corriente del marxismo asociada a Rosa Luxemburg, que subraya la iniciativa de las masas, la democracia socialista y el internacionalismo, y critica tanto el re</li>
+<li><a href="?id=MMSM">Maoísmo</a> — Variante del marxismo-leninismo asociada a Mao Zedong, que atribuye un papel central al campesinado, la guerra popular prolongada y la movilización de masas.</li>
+<li><a href="?id=MRXS">Marxismo (socialismo científico)</a> — Corriente fundada por Marx y Engels que analiza la sociedad a partir de las relaciones de producción y la lucha de clases, y propone superar el capitalismo.</li>
+<li><a href="?id=LNNS">Marxismo-leninismo</a> — Corriente marxista derivada de las ideas de Lenin, centrada en un partido de vanguardia, una revolución dirigida por él y una teoría del imperialismo.</li>
+<li><a href="?id=MNRQ">Minarquismo</a> — Defiende un Estado mínimo limitado a seguridad, justicia y defensa frente a la violencia, el fraude y el incumplimiento de contratos.</li>
+<li><a href="?id=MNCP">Municipalismo libertario</a> — Propuesta política de Murray Bookchin, derivada de su ecología social, que busca reemplazar el Estado por asambleas populares de municipios que se unen en confe</li>
+<li><a href="?id=MTLS">Mutualismo</a> — Corriente asociada a Proudhon que propone una economía de productores asociados basada en el intercambio recíproco, el crédito mutuo y el federalismo.</li>
+<li><a href="?id=NCBL">Nacionalbolchevismo</a> — Corriente que combina nacionalismo y bolchevismo. El término designa fenómenos distintos: un grupo de la Alemania de Weimar en torno a Ernst Niekisch, intelectu</li>
+<li><a href="?id=NCNL">Nacionalismo</a> — Familia de doctrinas y movimientos que toman la nación como unidad política y cultural central y reclaman para ella soberanía o autodeterminación. Anderson, Gel</li>
+<li><a href="?id=NCCV">Nacionalismo cívico</a> — Concepción del nacionalismo que define la nación por la ciudadanía, las instituciones y los valores compartidos, y no por el origen étnico. Suele contraponerse </li>
+<li><a href="?id=NZSC">Nacionalsocialismo</a> — Ideología del Partido Nazi y del régimen alemán de 1933–1945, centrada en un nacionalismo racial, el antisemitismo, el culto al líder y el expansionismo. Muchos</li>
+<li><a href="?id=NCNS">Neoconservadurismo</a> — Corriente intelectual y política estadounidense surgida entre antiguos liberales y de izquierda, que combina escepticismo ante la ingeniería social, defensa de </li>
+<li><a href="?id=NFSC">Neofascismo</a> — Movimientos y partidos posteriores a 1945 que reivindican o reelaboran el fascismo. La literatura discute si deben distinguirse del conjunto de la derecha radic</li>
+<li><a href="?id=NLBR">Neoliberalismo</a> — Término que designa un programa de mercados competitivos y liberalización asociado a pensadores como Hayek y Friedman. Sus propios partidarios rara vez lo usan,</li>
+<li><a href="?id=NNZS">Neonazismo</a> — Conjunto de grupos y redes posteriores a 1945 que reivindican total o parcialmente el nacionalsocialismo: supremacismo blanco, antisemitismo y, en muchos casos,</li>
+<li><a href="?id=DLSM">Odalismo (odinismo racial)</a> — «Odalismo» no es un término académico establecido: se usa aquí como etiqueta editorial para el neopaganismo germánico de orientación racial («odinismo racial» o</li>
+<li><a href="?id=RDLB">Ordoliberalismo</a> — Sostiene que la competencia necesita un marco jurídico firme: el Estado fija y vigila las reglas, sin dirigir los procesos económicos.</li>
+<li><a href="?id=PLCN">Paleoconservadurismo</a> — Corriente del conservadurismo estadounidense que subraya la tradición, la identidad cultural y la descentralización, y se opone al intervencionismo exterior, a </li>
+<li><a href="?id=PLLB">Paleolibertarismo</a> — Corriente libertaria que combina el antiestatismo económico con una defensa de valores culturales conservadores. Surge como estrategia política en torno a Rothb</li>
+<li><a href="?id=PNRB">Panarabismo</a> — Movimiento nacionalista que sostiene la unidad cultural y política de los pueblos árabes. Incluye corrientes laicas y religiosas, socialistas y liberales, y sus</li>
+<li><a href="?id=PRNS">Peronismo</a> — Movimiento político argentino asociado a Juan Domingo Perón, con una base obrera y sindical, un liderazgo personal fuerte, nacionalismo económico y la doctrina </li>
+<li><a href="?id=PNCH">Pinochetismo</a> — Doctrina y práctica del régimen militar chileno de Augusto Pinochet (1973–1990): autoritarismo, anticomunismo, nacionalismo, subsidiariedad del Estado y reforma</li>
+<li><a href="?id=CNFS">Política confesional (religiosa)</a> — Familia de doctrinas y movimientos que dan a una tradición religiosa un papel central en la organización de la vida política, desde Estados confesionales hasta </li>
+<li><a href="?id=PPLS">Populismo</a> — Forma de hacer política que opone «el pueblo» a una «élite» y reclama representar al primero. Se discute si es una ideología «débil» (Mudde y Rovira Kaltwasser)</li>
+<li><a href="?id=PPGR">Populismo agrario (rural)</a> — Populismo centrado en el mundo rural: defiende a agricultores y campesinos frente a finanzas, monopolios o el Estado industrial. Incluye el People&#x27;s Party de EE</li>
+<li><a href="?id=PPLD">Populismo de derecha</a> — Variante que combina populismo con nativismo y autoritarismo, y opone un «pueblo» nacional a las élites y a minorías o inmigrantes. La literatura académica suel</li>
+<li><a href="?id=PPLZ">Populismo de izquierda</a> — Variante del populismo que construye un «pueblo» frente a una «oligarquía» o «casta» con demandas de redistribución y democracia radical. Su principal formulaci</li>
+<li><a href="?id=PSDS">Posadismo</a> — Corriente trotskista fundada por el argentino J. Posadas (Homero Cristalli), que combina marxismo revolucionario con ufología y expectativas de una guerra nucle</li>
+<li><a href="?id=RDCL">Radicalismo</a> — Tradición política que busca reformas profundas («radicales», de raíz) de las instituciones dentro de un marco democrático, y partidos que adoptaron el nombre e</li>
+<li><a href="?id=RPBC">Republicanismo</a> — Tradición política que entiende la libertad como ausencia de dominación y subraya el imperio de la ley, el gobierno mixto, la virtud cívica y la participación e</li>
+<li><a href="?id=RVSN">Revisionismo (marxista)</a> — Aquí se trata el revisionismo marxista: la corriente que, desde Eduard Bernstein (1899), propuso revisar la teoría de Marx en favor de la reforma social y parla</li>
+<li><a href="?id=SNDC">Sindicalismo revolucionario</a> — Corriente del movimiento obrero que sitúa al sindicato como instrumento de lucha de clases y base de la futura organización social, con acción directa, huelga g</li>
+<li><a href="?id=SNSM">Sionismo</a> — Movimiento nacional judío surgido en Europa a fines del siglo XIX, que busca la autodeterminación del pueblo judío en la Tierra de Israel. Incluye corrientes di</li>
+<li><a href="?id=SBRN">Soberanismo</a> — Término con dos acepciones principales: la defensa de la soberanía del Estado frente a organismos supranacionales (por ejemplo, el euroescepticismo o la oposici</li>
+<li><a href="?id=SCCR">Socialcristianismo (doctrina social cristiana)</a> — Tradición, sobre todo católica, que responde a la cuestión obrera con principios de dignidad de la persona, subsidiariedad, solidaridad y bien común. Es el ante</li>
+<li><a href="?id=SCDR">Socialdarwinismo</a> — Conjunto de ideas que aplican nociones de selección natural y supervivencia del más apto a la sociedad, la economía y la política. El término es polémico: lo us</li>
+<li><a href="?id=SCDM">Socialdemocracia</a> — Corriente que busca reducir desigualdades mediante democracia, reformas graduales y políticas sociales. Surge del marxismo y de su revisión.</li>
+<li><a href="?id=SCLS">Socialismo</a> — Familia de doctrinas que critica las desigualdades del capitalismo y propone formas de propiedad o control social de la economía. Newman y Crick subrayan que el</li>
+<li><a href="?id=SCMR">Socialismo de mercado</a> — Modelo que combina propiedad social o colectiva de los medios de producción con mercados para la asignación de bienes. Surgió en el debate sobre el cálculo econ</li>
+<li><a href="?id=SCDD">Socialismo democrático</a> — Tradición socialista que busca transformar la economía hacia formas de propiedad y control social por medios democráticos y pluralistas. Su frontera con la soci</li>
+<li><a href="?id=SCDN">Socialismo dengista</a> — Doctrina asociada a Deng Xiaoping que combina el monopolio político del Partido Comunista de China con reformas de mercado, apertura exterior y un sector estata</li>
+<li><a href="?id=STPC">Socialismo utópico</a> — Conjunto de proyectos de comienzos del siglo XIX que buscaban reemplazar la competencia industrial por comunidades cooperativas, confiando en la persuasión y en</li>
+<li><a href="?id=SCLB">Socioliberalismo (liberalismo social)</a> — Corriente liberal que sostiene que la libertad individual requiere condiciones sociales para ejercerse y que el Estado puede contribuir a crearlas.</li>
+<li><a href="?id=STRS">Strasserismo</a> — Corriente asociada a los hermanos Gregor y Otto Strasser, de la izquierda del Partido Nazi, que subrayó los elementos anticapitalistas del programa y la dimensi</li>
+<li><a href="?id=TLGL">Teología de la liberación</a> — Corriente teológica latinoamericana que, desde la opción preferencial por los pobres, interpreta el cristianismo como liberación frente a la opresión social y e</li>
+<li><a href="?id=TRTS">Trotskismo</a> — Corriente marxista basada en las ideas de León Trotski, que defiende la revolución permanente, la democracia obrera y el internacionalismo, y critica la burocra</li>
+<li><a href="?id=TRMP">Trumpismo</a> — Movimiento político asociado a Donald Trump, con tarifas y proteccionismo, restricciones migratorias, nacionalismo («America First») y desconfianza hacia las él</li>
+</ul></section>
+<!--/NS-->
+</noscript>
+<footer class="in" style="padding-block:24px 40px"><button class="btn" type="button" id="exp-sitemap" style="opacity:.6;font-size:.8rem">Exportar sitemap.xml</button></footer>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script>
+const _app=document.getElementById("app");
+_app.innerHTML='<p class="lead" role="status">Cargando enciclopedia…</p>';
+fetch("ideologies.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(start).catch(()=>{_app.innerHTML='<h1>No se pudo cargar</h1><p class="lead">No se encontró o no se pudo leer el archivo ideologies.json. Recarga la página.</p>'});
+function start(DB){
+const LV=["","Tronco matriz","Rama histórica","Corriente / escuela","Variante / subcorriente"];
+// Capa de datos: convierte ideologies.json al modelo interno de la interfaz.
+const D=[],G={},R={},SEARCH={};
+DB.ideologias.forEach(i=>{
+ D.push({id:i.id,n:i.nombre,s:i.nombre_corto,f:i.familia,era:i.siglo,x:i.coordenadas_3d.x,y:i.coordenadas_3d.y,z:i.coordenadas_3d.z,cat:i.categoria,sum:i.resumen,
+  ejes:i.ejes_doctrinales.map(e=>e.valor),p:i.referentes.map(r=>[r.nombre,r.vida,r.rol,r.obra]),h:[i.historia.origenes,i.historia.desarrollo,i.historia.contemporaneo],
+  pro:i.pilares_fundamentales,con:i.criticas,cases:i.casos.map(c=>[c.periodo,c.descripcion]),c:i.color,mx:i.constelacion,grafo:i.grafo});
+ G[i.id]=[i.nivel,i.padre,i.conserva,i.modifica,i.influencia_secundaria];
+ R[i.id]=i.fuentes_academicas.map(f=>[f.tipo==="Primaria"?"F":"E",f.autor,f["año"],f.titulo_obra,f.editorial,f.es_articulo,f.enlace]);
+ SEARCH[i.id]=i.busqueda_enciclopedia;
+});
+
+const AX=DB.ideologias[0].ejes_doctrinales.map(e=>[e.icono,e.polo_a,e.polo_b]);
+const TABS=["Descripción y ejes","Genealogía y linaje","Referentes y obras","Contexto y críticas","Referencias y fuentes académicas"];
+const $=s=>document.querySelector(s), norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const by_=id=>D.find(d=>d.id===id), kids=id=>D.filter(d=>G[d.id][1]===id), lineage=d=>G[d.id][1]?[...lineage(by_(G[d.id][1])),d]:[d];
+let q="",fam="",era="",tab=0,sel=null,back="inicio",matrix=null,tags=false;
+const icon=n=>`<i data-lucide="${n}"></i>`, num=v=>(v>0?"+":"")+v.toFixed(1), dot=d=>`<span class="dot" style="background:${d.c}"></span>`;
+const VN={arbol:"grafo",brujula:"cubo"},VI={grafo:"arbol",cubo:"brujula",arbol:"arbol",brujula:"brujula"};
+const U=t=>!t||t==="inicio"?location.pathname:VN[t]?"?vista="+VN[t]:"?id="+t;
+const absU=t=>{try{return new URL(U(t),location.href).href}catch(e){return U(t)}};
+const paint=()=>window.lucide&&lucide.createIcons();
+const chip=d=>`<a class="btn chip" href="${U(d.id)}">${dot(d)}${d.s}</a>`;
+const shown=()=>{const t=norm(q.trim());return D.filter(d=>(!fam||d.f===fam)&&(!era||d.era===era)&&(!t||norm([d.n,d.sum,d.cat,...d.p.flat(),...d.pro,...d.cases.flat()].join(" ")).includes(t)))};
+const filters=()=>`<div class="filters">${["","Izquierda","Centro","Derecha","Sincretismo"].map(f=>`<button data-fam="${f}" aria-pressed="${f===fam}">${f||"Todas"}</button>`).join("")}<select id="era" aria-label="Siglo de origen">${["","XVII","XVIII","XIX","XX","XXI"].map(e=>`<option value="${e}"${e===era?" selected":""}>${e?"Siglo "+e:"Todas las épocas"}</option>`).join("")}</select></div>`;
+const rows=l=>`<div class="rows">${l.map(d=>`<a href="${U(d.id)}">${dot(d)}<b>${d.n}</b><span class="mono mute">${d.f} · siglo ${d.era}</span></a>`).join("")}</div>`;
+
+function results(){
+ const l=shown(), on=q.trim()||fam||era;
+ $("#results").innerHTML=on?`<section class="block"><h2>Resultados</h2><p class="mono mute" role="status">${l.length} de ${D.length} fichas</p>${l.length?rows(l):"<p>Sin resultados. Prueba otro término o quita los filtros.</p>"}</section>`
+ :`<section class="block two"><a class="card link" href="?vista=grafo"><h3>${icon("git-branch")}Grafo Genealógico</h3><p>Explora cómo nacen, se dividen y convergen las ideas.</p></a><a class="card link" href="?vista=cubo"><h3>${icon("compass")}Cubo Político 3D</h3><p>Compara posiciones en tres ejes: económico, social y poder del Estado.</p></a></section>
+ <section class="block"><details><summary>Índice completo (${D.length} fichas)</summary><div class="body">${rows([...D].sort((a,b)=>a.n.localeCompare(b.n,"es")))}</div></details></section>`;
+ paint();
+}
+function home(){
+ $("#app").innerHTML=`<div class="hero"><h1>Pine Politic</h1><p class="mute">Enciclopedia de Pensamiento Político: ${D.length} ideologías y sus vínculos genealógicos.</p><input id="q" type="search" placeholder="Buscar ideología, pensador, país o concepto" aria-label="Buscar">${filters()}</div><div id="results"></div>`;
+ $("#q").value=q;results();
+}
+const MATRICES=[["","Mapa general"],...DB.matrices.map(m=>[m.id,m.nombre])];
+const RAD=[0,44,29,22,17],DIST=[0,310,270,250,250];
+const root=d=>d.mx;
+const POS={},leaves=id=>{const k=kids(id);return k.length?k.reduce((s,c)=>s+leaves(c.id),0):1};
+function place(id,center,spread){const k=kids(id);if(!k.length)return;const tot=k.reduce((s,c)=>s+leaves(c.id),0);let a=center-spread/2;
+ k.forEach(c=>{const w=spread*leaves(c.id)/tot,ang=a+w/2;a+=w;const [px,py]=POS[id],r=DIST[G[c.id][0]];POS[c.id]=[px+r*Math.cos(ang),py+r*Math.sin(ang)];place(c.id,ang,Math.min(3.1,.6*kids(c.id).length+.5))})}
+D.filter(d=>d.grafo).forEach(d=>{POS[d.id]=d.grafo.centro.slice();place(d.id,d.grafo.angulo,6.28)});
+(function(){const ids=Object.keys(POS);for(let it=0;it<200;it++)for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){const A=POS[ids[i]],B=POS[ids[j]],dx=B[0]-A[0],dy=B[1]-A[1],d=Math.hypot(dx*.75,dy)||1;if(d<230){const f=(230-d)/d*.25;A[0]-=dx*f;A[1]-=dy*f;B[0]+=dx*f;B[1]+=dy*f}}})();
+const curve=(a,b,bend)=>{const [x,y]=POS[a],[u,v]=POS[b],dx=u-x,dy=v-y;return `M${x} ${y}C${x+dx*.3-dy*bend} ${y+dy*.3+dx*bend} ${x+dx*.75-dy*bend*.5} ${y+dy*.75+dx*bend*.5} ${u} ${v}`};
+const label=(s,r)=>{const w=s.replace(" (socialismo científico)","").replace(" (liberalismo social)","").split(" "),l=w.length>1&&w.join(" ").length>14?[w[0],w.slice(1).join(" ")]:[w.join(" ")];return `<text y="${r+3}">${l.map(t=>`<tspan x="0" dy="1.15em">${t}</tspan>`).join("")}</text>`};
+const descendants=d=>kids(d.id).flatMap(k=>[k,...descendants(k)]);
+function treePage(){
+ if(matrix===null)matrix=innerWidth<700?DB.matrices[0].id:"";
+ const own=D.filter(d=>!matrix||root(d)===matrix),ids=new Set(own.map(d=>d.id));
+ const sec=D.filter(d=>G[d.id][4]&&(ids.has(d.id)||ids.has(G[d.id][4])));
+ sec.forEach(d=>{ids.add(d.id);ids.add(G[d.id][4])});
+ const nodes=D.filter(d=>ids.has(d.id));
+ const edges=nodes.filter(d=>G[d.id][1]&&ids.has(G[d.id][1])).map((d,i)=>`<path class="edge" data-a="${G[d.id][1]}" data-b="${d.id}" stroke-width="${8-G[d.id][0]*1.4}" d="${curve(G[d.id][1],d.id,i%2?.2:-.2)}"/>`).join("")+
+  sec.map(d=>`<path class="edge sec" data-a="${G[d.id][4]}" data-b="${d.id}" d="${curve(G[d.id][4],d.id,.14)}"/>`).join("");
+ const grp=matrix?"":MATRICES.slice(1).map(([k,t])=>{const m=D.filter(d=>root(d)===k).map(d=>POS[d.id]);return `<text class="grp" x="${m.reduce((s,p)=>s+p[0],0)/m.length}" y="${Math.min(...m.map(p=>p[1]))-120}">${t.replace("Matriz ","")}</text>`}).join("");
+ $("#app").innerHTML=`<h1>Grafo Genealógico</h1><p class="lead">Cada matriz forma una constelación. Arrastra para moverte, usa la rueda, el pellizco o los botones para acercar y selecciona un círculo para abrir su ficha.</p>
+ <div class="filters" style="justify-content:flex-start" role="group" aria-label="Matriz">${MATRICES.map(([i,t])=>`<button data-matrix="${i}" aria-pressed="${i===matrix}">${t}</button>`).join("")}</div>
+ <div class="graph"><svg id="g" tabindex="0" aria-label="Genealogía de ideologías. Flechas para mover, más y menos para acercar.">${grp}${edges}${nodes.map(d=>{const lv=G[d.id][0],r=RAD[lv],[x,y]=POS[d.id],ext=matrix&&root(d)!==matrix;return `<a class="gn l${lv}${ext?" ext":""}" href="${U(d.id)}" data-n="${d.id}" transform="translate(${x} ${y})" aria-label="${d.n}, ${LV[lv]}"><circle class="ring" r="${r}" style="stroke:${d.c}"/><circle class="core" r="${r*.45}" style="fill:${d.c}"/>${label(d.n,r)}</a>`}).join("")}</svg>
+ <div class="zoom"><button data-zoom="1.4" aria-label="Acercar">+</button><button data-zoom="0.71" aria-label="Alejar">−</button><button data-zoom="0">Centrar</button></div></div>
+ <div class="legend"><span>Línea continua: filiación directa</span><span>Línea punteada: influencia secundaria${matrix?" (las que salen del cuadro llevan a otras matrices)":""}</span><span>Tamaño: nivel jerárquico</span><span>Con el mapa alejado se muestran solo los nombres de los niveles 1 y 2</span></div>
+ <p class="mono mute" style="margin-top:8px">Taxonomía simplificada. La filiación entre corrientes admite otras lecturas.</p>`;
+ setupGraph(own,nodes);
+}
+let zoomBy=null,fit=null;
+function setupGraph(own,nodes){
+ const s=$("#g"),X=own.map(d=>POS[d.id][0]),Y=own.map(d=>POS[d.id][1]);
+ const box=[Math.min(...X)-140,Math.min(...Y)-(matrix?110:220),Math.max(...X)-Math.min(...X)+280,Math.max(...Y)-Math.min(...Y)+(matrix?290:400)];
+ let v=box.slice(),raf=0;
+ const apply=()=>{s.setAttribute("viewBox",v.map(n=>n.toFixed(1)).join(" "));s.classList.toggle("far",v[2]>1900)};
+ const go=(t,anim)=>{cancelAnimationFrame(raf);if(!anim||matchMedia("(prefers-reduced-motion: reduce)").matches){v=t;apply();return}const f=v.slice(),t0=performance.now(),step=n=>{const k=Math.min(1,(n-t0)/260),e=1-Math.pow(1-k,3);v=f.map((a,i)=>a+(t[i]-a)*e);apply();if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
+ fit=a=>{let t=box.slice();
+  if(innerWidth<700&&matrix){const r=s.getBoundingClientRect(),w=620,hh=w*r.height/r.width,c=own.length>5?POS[matrix]:[box[0]+box[2]/2,box[1]+box[3]/2];t=[c[0]-w/2,c[1]-hh/2,w,hh]}
+  go(t,a)};
+ v=box.slice();apply();fit(false);
+ const pt=(x,y)=>new DOMPoint(x,y).matrixTransform(s.getScreenCTM().inverse());
+ const maxW=Math.max(box[2],box[3])*1.6;
+ const target=(k,x,y)=>{const r=s.getBoundingClientRect(),p=pt(x??r.left+r.width/2,y??r.top+r.height/2),w=Math.min(maxW,Math.max(260,v[2]/k)),f=w/v[2];return [p.x-(p.x-v[0])*f,p.y-(p.y-v[1])*f,w,v[3]*f]};
+ zoomBy=(k,x,y,anim)=>go(target(k,x,y),anim);
+ const pan=(dx,dy)=>{const m=s.getScreenCTM();v[0]-=dx/m.a;v[1]-=dy/m.d;apply()};
+ s.addEventListener("wheel",e=>{e.preventDefault();zoomBy(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)),e.clientX,e.clientY)},{passive:false});
+ s.addEventListener("dblclick",e=>{if(!e.target.closest(".gn"))zoomBy(1.8,e.clientX,e.clientY,true)});
+ s.addEventListener("keydown",e=>{const st=v[2]*.12,m={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[e.key];
+  if(m){e.preventDefault();v[0]+=m[0];v[1]+=m[1];apply()}else if(e.key==="+"||e.key==="="){e.preventDefault();zoomBy(1.4,undefined,undefined,true)}else if(e.key==="-"){e.preventDefault();zoomBy(.71,undefined,undefined,true)}else if(e.key==="0"){fit(true)}});
+ const P=new Map();let moved=0;
+ s.addEventListener("pointerdown",e=>{if(!P.size)moved=0;P.set(e.pointerId,[e.clientX,e.clientY])});
+ s.addEventListener("pointermove",e=>{const o=P.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY],other=[...P].find(([i])=>i!==e.pointerId)?.[1];
+  moved+=Math.hypot(n[0]-o[0],n[1]-o[1]);if(moved<5&&!other)return;
+  s.setPointerCapture(e.pointerId);s.classList.add("drag");
+  if(other){const a=Math.hypot(o[0]-other[0],o[1]-other[1]),b=Math.hypot(n[0]-other[0],n[1]-other[1]);if(a&&b)zoomBy(b/a,(n[0]+other[0])/2,(n[1]+other[1])/2);moved=9}
+  else pan(n[0]-o[0],n[1]-o[1]);
+  P.set(e.pointerId,n)});
+ const up=e=>{P.delete(e.pointerId);s.classList.remove("drag")};
+ ["pointerup","pointercancel"].forEach(t=>s.addEventListener(t,up));
+ s.addEventListener("click",e=>{if(moved>=5){e.preventDefault();moved=0}},true);
+ s.addEventListener("dragstart",e=>e.preventDefault());
+ const light=e=>{const a=e.target.closest(".gn");if(!a||P.size)return;const d=by_(a.dataset.n),line=[...lineage(d),...descendants(d)].map(x=>x.id),inf=G[d.id][4];
+  s.classList.add("hov");
+  s.querySelectorAll(".gn").forEach(n=>n.classList.toggle("lit",line.includes(n.dataset.n)||n.dataset.n===inf));
+  s.querySelectorAll(".edge").forEach(p=>p.classList.toggle("lit",p.classList.contains("sec")?p.dataset.b===d.id||p.dataset.a===d.id:line.includes(p.dataset.a)&&line.includes(p.dataset.b)))};
+ const off=()=>s.classList.remove("hov");
+ s.addEventListener("pointerover",light);s.addEventListener("focusin",light);
+ s.addEventListener("pointerout",e=>{if(e.target.closest(".gn"))off()});s.addEventListener("focusout",off);
+}
+const CV={yaw:.62,pitch:.5,zoom:1};
+const VIEWS={iso:{yaw:.62,pitch:.5,t:"Vista isométrica 3D"},eco:{yaw:0,pitch:0,t:"Plano Económico vs. Estado"},soc:{yaw:0,pitch:Math.PI/2,t:"Plano Social vs. Económico"}};
+const LABS=[["X−","Planificación",[-1,0,0]],["X+","Libre mercado",[1,0,0]],["Y−","Progresismo",[0,-1,0]],["Y+","Tradicionalismo",[0,1,0]],["Z−","Anarquismo",[0,0,-1]],["Z+","Autoritarismo",[0,0,1]]];
+// Cubo 3D en canvas: proyección ortográfica propia. Datos: x económico, y social (profundidad), z poder (vertical).
+function cube(el,list,mini){
+ const cv=document.createElement("canvas");cv.tabIndex=0;cv.setAttribute("role","img");cv.setAttribute("aria-label","Cubo político 3D: eje X económico, eje Y social, eje Z poder. Arrastra para rotar; usa las flechas del teclado. La lista de ideologías está disponible debajo.");
+ const tip=document.createElement("div");tip.className="ctip";tip.hidden=true;el.append(cv,tip);
+ const g=cv.getContext("2d"),shownSet=new Set(list.map(d=>d.id));let W=0,H=0,pts=[],hover=null,raf=0,anim=null,drag=null;const ptr=new Map();
+ const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+ const rot=(x,y,d)=>{const cy=Math.cos(CV.yaw),sy=Math.sin(CV.yaw),cp=Math.cos(CV.pitch),sp=Math.sin(CV.pitch);const x1=x*cy+d*sy,d1=-x*sy+d*cy;return [x1,y*cp+d1*sp,d1*cp-y*sp]};
+ const P=(X,Y,Z)=>{const S=Math.min(W,H)*.3*CV.zoom,[a,b,c]=rot(X/10,Z/10,Y/10);return {x:W/2+a*S,y:H/2-b*S,d:c,k:1-c*.1}};
+ const draw=()=>{raf=0;if(!cv.isConnected)return;g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);g.clearRect(0,0,W,H);
+  const beige="243,237,224",F=(mini?9:11)+"px "+css("--sans");
+  // caras de fondo (las más alejadas de la cámara en cada eje)
+  const far=[0,1,2].map(ax=>{const v=[0,0,0];v[ax]=10;const p=P(...v),q=P(...v.map(t=>-t));return p.d>q.d?10:-10});
+  const quad=(ax,val,fn)=>{const o=[[-10,-10],[10,-10],[10,10],[-10,10]].map(([u,w])=>{const v=[0,0,0],r=[0,1,2].filter(i=>i!==ax);v[ax]=val;v[r[0]]=u;v[r[1]]=w;return v});fn(o)};
+  for(let ax=0;ax<3;ax++)quad(ax,far[ax],o=>{const ps=o.map(v=>P(...v));g.beginPath();ps.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.closePath();g.fillStyle=`rgba(${beige},.04)`;g.fill();
+   g.strokeStyle=`rgba(${beige},.1)`;g.lineWidth=1;const r=[0,1,2].filter(i=>i!==ax);for(const t of [-5,0,5]){for(const k of [0,1]){const a=[0,0,0],b=[0,0,0];a[ax]=b[ax]=far[ax];a[r[k]]=b[r[k]]=t;a[r[1-k]]=-10;b[r[1-k]]=10;const pa=P(...a),pb=P(...b);g.beginPath();g.moveTo(pa.x,pa.y);g.lineTo(pb.x,pb.y);g.stroke()}}});
+  // aristas del cubo
+  const C=[-10,10],V=[];for(const x of C)for(const y of C)for(const z of C)V.push([x,y,z]);
+  g.strokeStyle=`rgba(${beige},.38)`;g.lineWidth=mini?1:1.4;for(let i=0;i<8;i++)for(let j=i+1;j<8;j++){const n=V[i].filter((v,k)=>v!==V[j][k]).length;if(n===1){const a=P(...V[i]),b=P(...V[j]);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}
+  // ejes centrales
+  g.strokeStyle=`rgba(${beige},.22)`;g.setLineDash([4,4]);for(let ax=0;ax<3;ax++){const a=[0,0,0],b=[0,0,0];a[ax]=-10;b[ax]=10;const pa=P(...a),pb=P(...b);g.beginPath();g.moveTo(pa.x,pa.y);g.lineTo(pb.x,pb.y);g.stroke()}g.setLineDash([]);
+  // nodos
+  pts=D.map(d=>({d,p:P(d.x,d.y,d.z),on:shownSet.has(d.id)})).sort((a,b)=>b.p.d-a.p.d);
+  const act=d=>d===sel||d===hover;
+  // líneas guía hacia los tres planos de fondo
+  for(const {d,p,on} of pts){const a=act(d);if(mini&&!a)continue;const al=a?.9:on?.17:.04;g.strokeStyle=`rgba(${beige},${al})`;g.lineWidth=a?1.3:1;g.setLineDash([3,3]);
+   const v=[d.x,d.y,d.z];for(let ax=0;ax<3;ax++){const w=v.slice();w[ax]=far[ax];const q=P(...w);g.beginPath();g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);g.stroke();if(a){g.fillStyle=d.c;g.beginPath();g.arc(q.x,q.y,2.6,0,7);g.fill()}}g.setLineDash([])}
+  for(const {d,p,on} of pts){const a=act(d),r=(mini?(a?7:3.4):(a?10:6.5))*p.k;g.globalAlpha=on?1:.16;g.beginPath();g.arc(p.x,p.y,r,0,7);g.fillStyle=d.c;g.fill();g.lineWidth=a?3:1.5;g.strokeStyle=a?"#F3EDE0":"#0F2922";g.stroke();g.globalAlpha=1;
+   if(on&&((!mini&&tags)||(a&&(mini||d===hover||d===sel)))){g.font=(a?"700 ":"600 ")+(mini?10:11)+"px "+css("--sans");g.textAlign="center";g.fillStyle=`rgba(${beige},${a?1:Math.max(.5,.95-p.d*.25)})`;g.strokeStyle="rgba(15,41,34,.85)";g.lineWidth=3;g.strokeText(d.s,p.x,p.y+r+12);g.fillText(d.s,p.x,p.y+r+12)}}
+  // etiquetas de los 6 extremos
+  g.font="700 "+(mini?9:11)+"px "+css("--sans");g.textAlign="center";
+  for(const [ax,t,v] of LABS){const p=P(v[0]*12.8,v[1]*12.8,v[2]*12.8);if(Math.hypot(p.x-W/2,p.y-H/2)<Math.min(W,H)*.12)continue;const txt=mini?t.slice(0,8)+(t.length>8?".":""):t;g.fillStyle=`rgba(${beige},.95)`;g.strokeStyle="rgba(15,41,34,.9)";g.lineWidth=3;g.strokeText(mini?txt:txt.toUpperCase(),p.x,p.y);g.fillText(mini?txt:txt.toUpperCase(),p.x,p.y);if(!mini){g.font="600 9px "+css("--mono");g.fillStyle="rgba(196,187,174,.95)";g.fillText(ax+" · "+(v[0]+v[1]+v[2]>0?"+10":"−10"),p.x,p.y+12);g.font="700 11px "+css("--sans")}}
+ };
+ const req=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+ const size=()=>{const r=el.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.round(W*devicePixelRatio);cv.height=Math.round(H*devicePixelRatio);req()};
+ const go=v=>{const t=typeof v==="string"?VIEWS[v]:v,f={yaw:CV.yaw,pitch:CV.pitch,zoom:CV.zoom},t0=performance.now();const tz=t.zoom??1;anim=t0;
+  const step=now=>{if(anim!==t0||!cv.isConnected)return;const k=Math.min(1,(now-t0)/450),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;CV.yaw=f.yaw+(t.yaw-f.yaw)*e;CV.pitch=f.pitch+(t.pitch-f.pitch)*e;CV.zoom=f.zoom+(tz-f.zoom)*e;draw();if(k<1)requestAnimationFrame(step);else anim=null};requestAnimationFrame(step)};
+ const clampP=()=>{CV.pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,CV.pitch));CV.zoom=Math.max(.5,Math.min(3,CV.zoom))};
+ const at=(x,y)=>{let best=null,bd=1e9;for(const o of pts){if(!o.on)continue;const dd=Math.hypot(o.p.x-x,o.p.y-y);if(dd<(mini?10:13)&&dd<bd){bd=dd;best=o.d}}return best};
+ const local=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+ const showTip=(d,x,y)=>{tip.hidden=false;tip.innerHTML=`<b>${d.n}</b><div class="mono">X ${num(d.x)} · Y ${num(d.y)} · Z ${num(d.z)}</div>${mini?"":d.sum.slice(0,90)+"…"}`;tip.style.left=Math.max(4,Math.min(x+14,W-228))+"px";tip.style.top=Math.max(4,Math.min(y+14,H-tip.offsetHeight-4))+"px"};
+ cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);anim=null;drag={x:e.clientX,y:e.clientY,moved:0,pd:0};tip.hidden=true;cv.classList.add("drag")});
+ cv.addEventListener("pointermove",e=>{const [lx,ly]=local(e);
+  if(!ptr.has(e.pointerId)){const d=at(lx,ly);if(d!==hover){hover=d;cv.classList.toggle("hit",!!d);req()}d?showTip(d,lx,ly):tip.hidden=true;return}
+  const old=ptr.get(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptr.size===2){const [a,b]=[...ptr.values()],dd=Math.hypot(a[0]-b[0],a[1]-b[1]);if(drag.pd)CV.zoom*=dd/drag.pd;drag.pd=dd;drag.moved=99;clampP();req();return}
+  const dx=e.clientX-old[0],dy=e.clientY-old[1];drag.moved+=Math.abs(dx)+Math.abs(dy);CV.yaw+=dx*.008;CV.pitch+=dy*.008;clampP();req()});
+ const up=e=>{const was=ptr.has(e.pointerId);ptr.delete(e.pointerId);cv.classList.remove("drag");if(drag)drag.pd=0;if(was&&ptr.size===0&&drag&&drag.moved<6){const [lx,ly]=local(e),d=at(lx,ly);if(d)go(d.id)}};
+ cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",e=>{ptr.delete(e.pointerId);cv.classList.remove("drag")});
+ cv.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&hover){hover=null;tip.hidden=true;req()}});
+ cv.addEventListener("wheel",e=>{e.preventDefault();CV.zoom*=Math.exp(-e.deltaY*.0015);clampP();req()},{passive:false});
+ cv.addEventListener("keydown",e=>{const m={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(m){e.preventDefault();CV.yaw+=m[0];CV.pitch+=m[1];clampP();req()}else if(e.key==="+"||e.key==="="){CV.zoom*=1.15;clampP();req()}else if(e.key==="-"){CV.zoom/=1.15;clampP();req()}});
+ new ResizeObserver(size).observe(el);size();
+ return {go,zoom:k=>{CV.zoom*=k;clampP();req()}};
+}
+function cubeBar(host,api,sm){const bar=document.createElement("div");bar.className="cubebar"+(sm?" sm":"");bar.setAttribute("role","group");bar.setAttribute("aria-label","Vistas del cubo");
+ bar.innerHTML=Object.entries(VIEWS).map(([k,v])=>`<button type="button" data-v="${k}">${sm?v.t.replace("Vista isométrica 3D","Isométrica").replace("Plano ",""):v.t}</button>`).join("")+`<button type="button" data-z="1.2" aria-label="Acercar">+</button><button type="button" data-z="${1/1.2}" aria-label="Alejar">−</button>`;
+ bar.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();b.dataset.v?api.go(b.dataset.v):api.zoom(+b.dataset.z)});host.after(bar);return bar}
+function compass(){
+ q="";$("#app").innerHTML=`<h1>Cubo Político 3D</h1><p class="lead">Tres ejes ortogonales: económico (X), social (Y) y poder del Estado (Z). Arrastra para rotar, usa la rueda o el pellizco para acercar y selecciona un nodo para abrir su ficha.</p>${filters()}<div class="filters"><button data-tags="1" aria-pressed="${tags}">Mostrar etiquetas</button></div><section class="block card"><div id="map" class="cube"></div><div class="mat">${(DB.matrices||[]).map(m=>`<span><i style="background:${(by_(m.id)||{}).c}"></i>${m.nombre.replace("Matriz ","")}</span>`).join("")}</div></section><p class="mono mute" style="margin-top:12px">Posiciones y porcentajes: estimaciones editoriales orientativas, no mediciones. Escala de −10 a +10 en cada eje. Varían según el autor, el país y el periodo.</p><section class="block"><details><summary>Ver como lista</summary><div class="body">${rows(shown())}</div></details></section>`;
+ {const api=cube($("#map"),shown());cubeBar($("#map"),api)}
+}
+const ext=(u,t)=>`<a class="btn chip xl" href="${u}" target="_blank" rel="noopener noreferrer">${t} <span aria-hidden="true">↗</span><span class="sr">(abre en una pestaña nueva)</span></a>`;
+const refCard=([k,a,y,t,p,kind,u])=>`<article class="card refc"><span class="rtag ${k==="F"?"f":"e"}">${k==="F"?"Obra fundacional":"Estudio académico"}</span><p class="cit">${a} (${y}). ${kind?`«${t}». ${p}`:`<i>${t}</i>. ${p}.`}</p>${ext(u,"Google Académico")}</article>`;
+const refsHTML=d=>{const l=R[d.id],q=encodeURIComponent(SEARCH[d.id]);
+ return `<div class="refgrid">${l.map(refCard).join("")}</div>
+ <div class="card"><h3>${icon("library")}Enciclopedias para contextualizar</h3><p class="mute" style="font-size:.9rem;margin-bottom:12px">Búsquedas en inglés sobre «${SEARCH[d.id]}» en dos enciclopedias filosóficas de acceso abierto.</p><div class="filters" style="justify-content:flex-start;margin:0">${ext("https://plato.stanford.edu/search/searcher.py?query="+q,"Stanford Encyclopedia of Philosophy")}${ext("https://iep.utm.edu/?s="+q,"Internet Encyclopedia of Philosophy")}</div></div>
+ <div class="note">Las referencias existen en catálogos, pero los enlaces abren una búsqueda y no un documento fijo. Los textos de esta ficha sintetizan la literatura citada sin atribuir cada afirmación a una página concreta: contrasta cada dato, edición y paginación con la fuente antes de citar.</div>`};
+function panel(){
+ const d=sel,[lv,par,keep,mod,inf]=G[d.id],k=kids(d.id),sib=D.filter(x=>x!==d&&G[x.id][1]===par&&(par||G[x.id][0]===1));
+ const by=D.filter(x=>x!==d).sort((a,b)=>Math.hypot(a.x-d.x,a.y-d.y,a.z-d.z)-Math.hypot(b.x-d.x,b.y-d.y,b.z-d.z));
+ const links=a=>`<div class="filters" style="justify-content:flex-start;margin:0 0 16px">${a.map(chip).join("")}</div>`;
+ const block=(t,body,open)=>`<details${open?" open":""}><summary>${t}</summary><div class="body">${body}</div></details>`;
+ $("#panel").innerHTML=[
+ ()=>`<div class="card"><h2>Ejes doctrinales</h2>${AX.map(([ic,a,b],i)=>`<div class="meter"><div class="r"><span class="n">${icon(ic)}${a} / ${b}</span><span class="mono">${d.ejes[i]}%</span></div><div class="t"><i style="width:${d.ejes[i]}%"></i></div><div class="r mono mute"><span>0% ${a}</span><span>100% ${b}</span></div></div>`).join("")}<p class="mono mute">Estimaciones editoriales orientativas.</p></div>`+
+ block("Ubicación en el cubo político",`<div id="mini" class="cube mini"></div><p class="mono" style="text-align:center;margin:8px 0 20px">X económico ${num(d.x)} · Y social ${num(d.y)} · Z poder ${num(d.z)}</p><p class="eyebrow">Más cercanas</p>${links(by.slice(0,3))}<p class="eyebrow">Más distantes</p>${links(by.slice(-2).reverse())}`),
+ ()=>`<div class="card gen"><h2>Ideología matriz</h2>${par?`${chip(by_(par))}<p><b>Conserva:</b> ${keep}<br><b>Modifica:</b> ${mod}</p>`:"<p>Es un tronco matriz: no tiene padre en esta taxonomía.</p>"}${inf?`<p class="eyebrow">Influencia secundaria</p>${chip(by_(inf))}`:""}</div>
+ <div class="two"><div class="card gen"><h2>Variantes derivadas</h2>${k.length?k.map(x=>`${chip(x)}<p>${G[x.id][3]}</p>`).join(""):"<p>El atlas no registra variantes derivadas.</p>"}</div><div class="card gen"><h2>${par?"Ramas hermanas":"Otros troncos"}</h2>${sib.length?sib.map(x=>`${chip(x)}<p>${par?G[x.id][3]:x.sum.split(". ")[0].replace(/\.$/,"")+"."}</p>`).join(""):"<p>El atlas no registra ramas hermanas.</p>"}</div></div>`,
+ ()=>`<div class="three">${d.p.map(([n,y,r,o])=>`<article class="card"><p class="eyebrow">${r}</p><h3>${n}</h3><p class="mono mute">${y}</p><p style="margin-top:12px">${icon("book-open")} ${o}</p></article>`).join("")}</div>`,
+ ()=>block("Contexto y evolución",["Orígenes","Desarrollo y apogeo","Variantes contemporáneas"].map((t,i)=>`<p class="eyebrow" style="margin-top:16px">${t}</p><p>${d.h[i]}</p>`).join(""),true)+
+ block("Pilares y críticas",`<div class="two"><div><h3>Pilares fundamentales</h3><ul class="list">${d.pro.map(t=>`<li>${t}</li>`).join("")}</ul></div><div><h3>Críticas y controversias</h3><ul class="list">${d.con.map(t=>`<li>${t}</li>`).join("")}</ul></div></div>`)+
+ block("Casos históricos y países asociados",`<ul class="cases">${d.cases.map(([a,b])=>`<li><span class="mono">${a}</span><span>${b}</span></li>`).join("")}</ul>`),
+ ()=>refsHTML(d)
+ ][tab]();
+ document.querySelectorAll("[role=tab]").forEach((b,i)=>{b.setAttribute("aria-selected",i===tab);b.tabIndex=i===tab?0:-1});
+ if($("#mini")){const api=cube($("#mini"),D,true);cubeBar($("#mini"),api,true)}paint();
+}
+function article(){
+ const d=sel;
+ $("#app").innerHTML=`<a class="btn" href="${U(back)}">← Volver al Mapa / Índice</a>
+ <nav class="crumbs" aria-label="Linaje">${lineage(d).map(x=>x===d?`<b aria-current="page">${x.n}</b>`:`<a href="${U(x.id)}">${x.n}</a><span aria-hidden="true">→</span>`).join("")}</nav>
+ <p class="eyebrow">Nivel ${G[d.id][0]} · ${LV[G[d.id][0]]} · ${d.cat}</p><h1>${dot(d)} ${d.n}</h1><p class="mono mute" style="margin-top:8px">Origen: siglo ${d.era} · ${d.f} · ID ${d.id}</p><p style="margin-top:10px"><button class="btn" type="button" data-copy="${d.id}">${icon("link")} Copiar enlace</button> <span id="toast" class="mono mute" role="status" aria-live="polite"></span></p><p class="lead">${d.sum}</p>
+ <div class="tabs" role="tablist">${TABS.map((t,i)=>`<button role="tab" id="t${i}" aria-controls="panel" data-tab="${i}">${i+1}. ${t}</button>`).join("")}</div><div id="panel" class="panel" role="tabpanel"></div>`;
+ panel();
+}
+// ---- SEO / URLs: ?id=XXXX (o ?ideologia=XXXX), ?vista=arbol|brujula; respaldo con #hash ----
+const BASE_TITLE=document.title,BASE_DESC=document.querySelector('meta[name=description]').content;
+const metaSet=(sel,attr,v)=>{const e=document.querySelector(sel);if(e)e.setAttribute(attr,v)};
+function seo(d){
+ const t=d?d.n+" — Pine Politic":BASE_TITLE,ds=d?d.sum:BASE_DESC;
+ document.title=t;metaSet('meta[name=description]',"content",ds);
+ metaSet('meta[property="og:title"]',"content",t);metaSet('meta[property="og:description"]',"content",ds);
+ metaSet('meta[property="og:type"]',"content",d?"article":"website");
+ const url=d?absU(d.id):location.origin+location.pathname;
+ metaSet('#canon',"href",/^https?:/.test(url)?url:"");
+ let el=document.getElementById("schema-ideologia");
+ if(!el){el=document.createElement("script");el.type="application/ld+json";el.id="schema-ideologia";document.head.appendChild(el)}
+ if(!d){el.textContent=JSON.stringify({"@context":"https://schema.org","@type":"WebSite",name:"Pine Politic",alternateName:"Enciclopedia de Pensamiento Político",description:BASE_DESC,inLanguage:"es",url:location.origin+location.pathname,about:"Ideologías y corrientes del pensamiento político",numberOfItems:D.length});return}
+ el.textContent=JSON.stringify({"@context":"https://schema.org","@type":"DefinedTerm",name:d.n,alternateName:d.s&&d.s!==d.n?d.s:undefined,description:d.sum,termCode:d.id,identifier:d.id,url,
+  inDefinedTermSet:{"@type":"DefinedTermSet",name:"Pine Politic: Enciclopedia de Pensamiento Político"}});
+}
+const target=()=>{const p=new URLSearchParams(location.search),v=p.get("id")||p.get("ideologia")||p.get("vista")||location.hash.slice(1)||"inicio";return v.trim()};
+let bad="";
+function route(first){
+ let h=target();h=VI[h.toLowerCase()]||h;const isId=/^[A-Za-z]{4}$/.test(h);if(isId)h=h.toUpperCase();
+ const d=by_(h);bad="";
+ if(!d&&h!=="inicio"&&h!=="arbol"&&h!=="brujula"){bad=h;h="inicio";try{history.replaceState(null,"",location.pathname)}catch(e){}}
+ sel=d||null;
+ if(d){tab=0;article()}else{back=h==="arbol"||h==="brujula"?h:"inicio";h==="arbol"?treePage():h==="brujula"?compass():home()}
+ if(bad)$("#app").insertAdjacentHTML("afterbegin",`<p class="mono mute" role="status">No se encontró la ficha «${bad.replace(/[<>&"]/g,"")}». Se muestra la portada.</p>`);
+ document.querySelectorAll(".top nav a").forEach(a=>a.dataset.t===(d?"":h)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ seo(d);paint();
+ if(first!==true){scrollTo(0,0);$("#app").focus({preventScroll:true})}
+}
+// Navega a una ficha (id) o vista (inicio|arbol|brujula) con pushState; si el entorno lo impide, usa #hash.
+function go(t){
+ t=VI[t]||t||"inicio";
+ try{history.pushState({t},"",U(t));route()}catch(e){location.hash=t}
+}
+async function copyLink(id,btn){
+ const u=absU(id),say=m=>{const el=$("#toast");if(el){el.textContent=m;clearTimeout(say.t);say.t=setTimeout(()=>el.textContent="",2200)}};
+ try{await navigator.clipboard.writeText(u);say("Enlace copiado")}catch(e){
+  try{const ta=document.createElement("textarea");ta.value=u;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();say(ok?"Enlace copiado":u)}catch(e2){say(u)}}
+}
+document.addEventListener("click",e=>{
+ const a=e.target.closest("a[href]");
+ if(a&&!e.defaultPrevented&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!a.target){
+  const hr=a.getAttribute("href");let t=null;
+  if(hr==="./")t="inicio";else if(hr.startsWith("?")){const p=new URLSearchParams(hr);t=p.get("id")||p.get("vista")}else if(hr.startsWith("#"))t=hr.slice(1)||"inicio";
+  if(t){e.preventDefault();go(t);return}
+ }
+ const c=e.target.closest("[data-copy]");if(c)copyLink(c.dataset.copy,c);
+});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if("fam" in b.dataset){fam=b.dataset.fam;document.querySelectorAll("[data-fam]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#results")?results():compass()}
+ else if("tags" in b.dataset){tags=!tags;compass()}
+ else if("matrix" in b.dataset){matrix=b.dataset.matrix;treePage();$(`[data-matrix="${matrix}"]`).focus()}
+ else if("zoom" in b.dataset){+b.dataset.zoom?zoomBy(+b.dataset.zoom,undefined,undefined,true):fit(true)}
+ else if(b.dataset.tab){tab=+b.dataset.tab;panel()}});
+document.addEventListener("input",e=>{if(e.target.id==="q"){q=e.target.value;results()}});
+document.addEventListener("change",e=>{if(e.target.id==="era"){era=e.target.value;$("#results")?results():compass()}});
+document.addEventListener("keydown",e=>{if(e.target.role!=="tab"||!/Arrow(Left|Right)/.test(e.key))return;tab=(tab+(e.key==="ArrowRight"?1:TABS.length-1))%TABS.length;panel();$("#t"+tab).focus()});
+// Exportar sitemap.xml (todas las entradas actuales de ideologies.json)
+document.getElementById("exp-sitemap").onclick=()=>{
+ const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;"),ok=/^https?:/.test(location.href);
+ const base=ok?location.origin+location.pathname.replace(/[^/]*$/,""):"https://TU-USUARIO.github.io/TU-REPO/";
+ const day=new Date().toISOString().slice(0,10),u=(p,pr)=>`  <url><loc>${esc(base+p)}</loc><lastmod>${day}</lastmod><changefreq>monthly</changefreq><priority>${pr}</priority></url>`;
+ const xml=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[u("","1.0"),u("?vista=grafo","0.8"),u("?vista=cubo","0.8"),...D.map(d=>u("?id="+d.id,G[d.id][0]===1?"0.8":"0.6"))].join("\n")}\n</urlset>\n`;
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([xml],{type:"application/xml"}));a.download="sitemap.xml";document.body.appendChild(a);a.click();a.remove();
+};
+addEventListener("popstate",()=>route());addEventListener("hashchange",()=>route());route(true);
+
+}
+</script>
